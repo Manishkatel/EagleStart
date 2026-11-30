@@ -99,3 +99,15 @@ cd backend; python manage.py test core
 
 With the backend running, `python frontend/tools/smoke.py` opens every screen for all three
 roles and saves a screenshot of each to `frontend/smoke_out/`.
+
+## Design notes
+
+- Colors, sizes, radii and icons come from the Figma file. Icons were exported as SVG
+  (`frontend/assets/*.svg`) and rendered to PNG for Kivy (`python frontend/tools/svg2png.py`).
+- The design uses the Inter font. Drop `Inter-Regular.ttf`, `Inter-Medium.ttf`,
+  `Inter-SemiBold.ttf` and `Inter-Bold.ttf` into `frontend/assets/fonts/` to use it; until then
+  the app uses Segoe UI on Windows (Roboto elsewhere).
+- The iPhone status bar and home indicator drawn in the mockups are left out, since they belong
+  to the phone, not the app.
+- Counts such as "12 students" or "73 accounts" are computed from the real data, so they show
+  the sample database's numbers rather than the mockup's.
