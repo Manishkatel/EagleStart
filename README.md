@@ -6,6 +6,13 @@ A pre-arrival companion app for new university students, built from the Figma fi
 - `frontend/` is the Kivy app (Python). It shows the Figma screens and calls the API.
 - `backend/` is Django + Django REST Framework, with a SQLite database.
 
+## 🎬 Demo video
+
+[![EagleStart demo – click to watch the full 3-minute video](docs/demo-preview.gif)](demo/EagleStart_Demo.mp4)
+
+**[▶ Watch the full 3-minute demo (MP4)](demo/EagleStart_Demo.mp4)** – Chakiya signs in as a student,
+Maaz answers her as her mentor, and Manish runs the university as the admin.
+
 ## Screenshots
 
 | Student home | Tasks | Ask a Mentor | Resources |
