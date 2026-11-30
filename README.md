@@ -32,13 +32,40 @@ Maaz answers her as her mentor, and Manish runs the university as the admin.
 
 ## Run it
 
-You need Python 3.11+.
+You need Python 3.11+ (we use 3.13) on Windows. The project runs inside its own
+virtual environment in `.venv/`, so nothing is installed into your global Python.
+
+### 1. Set up the virtual environment (once)
 
 ```powershell
-pip install -r backend/requirements.txt -r frontend/requirements.txt
+.\setup.ps1
 ```
 
-Start the API first (it migrates and loads the sample data on first run):
+This creates `.venv/` and installs the pinned packages from `backend/requirements.txt` and
+`frontend/requirements.txt` into it. The run scripts below also do this automatically if `.venv/` is missing.
+
+Prefer doing it by hand? Same thing:
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+```powershell
+pip install -r backend\requirements.txt -r frontend\requirements.txt
+```
+
+If PowerShell blocks the scripts, allow them for your user once with
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+### 2. Start the app
+
+Both scripts use the Python in `.venv/`, so you don't need to activate it first.
+
+Start the API (it migrates and loads the sample data on first run):
 
 ```powershell
 .\run_backend.ps1
@@ -72,7 +99,7 @@ All of these use the password `Eagle2026!`. Pick the matching role on the sign-i
 | Student (no mentor yet) | Muhammad Sarim Naveed | naveed.muhammad@usm.edu |
 
 The admin account can also use the Django admin at http://127.0.0.1:8000/django-admin/.
-Reload the sample data any time with `python manage.py seed --reset` (in `backend/`).
+Reload the sample data any time with `..\.venv\Scripts\python.exe manage.py seed --reset` (in `backend/`).
 Password-reset and support emails are printed in the backend terminal instead of being sent.
 
 ## What each role can do
@@ -118,10 +145,10 @@ Token auth: `POST /api/auth/login` returns a token; send it as `Authorization: T
 ## Checks
 
 ```powershell
-cd backend; python manage.py test core
+cd backend; ..\.venv\Scripts\python.exe manage.py test core
 ```
 
-With the backend running, `python frontend/tools/smoke.py` opens every screen for all three
+With the backend running, `.\.venv\Scripts\python.exe frontend\tools\smoke.py` opens every screen for all three
 roles and saves a screenshot of each to `frontend/smoke_out/`.
 
 ## Design notes
