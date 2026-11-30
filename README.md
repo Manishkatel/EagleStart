@@ -1,5 +1,7 @@
 # EagleStart
 
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![Kivy](https://img.shields.io/badge/Kivy-2.3-FFD046) ![Django](https://img.shields.io/badge/Django-4.2-092E20?logo=django&logoColor=white) ![DRF](https://img.shields.io/badge/Django%20REST%20Framework-3.17-A30000) ![SQLite](https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite&logoColor=white)
+
 A pre-arrival companion app for new university students, built from the Figma file
 "EagleStart" (Flow 1 Student, Flow 2 Mentor, Flow 3 Admin).
 
