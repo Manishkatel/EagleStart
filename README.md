@@ -6,6 +6,14 @@ A pre-arrival companion app for new university students, built from the Figma fi
 - `frontend/` is the Kivy app (Python). It shows the Figma screens and calls the API.
 - `backend/` is Django + Django REST Framework, with a SQLite database.
 
+## Screenshots
+
+| Student home | Tasks | Ask a Mentor | Resources |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/s_home.png" width="200"> | <img src="docs/screenshots/s_tasks.png" width="200"> | <img src="docs/screenshots/s_question.png" width="200"> | <img src="docs/screenshots/library.png" width="200"> |
+| **Mentor home** | **Students** | **Admin overview** | **Assign mentors** |
+| <img src="docs/screenshots/m_home.png" width="200"> | <img src="docs/screenshots/m_students.png" width="200"> | <img src="docs/screenshots/a_home.png" width="200"> | <img src="docs/screenshots/a_assign.png" width="200"> |
+
 ## Team
 
 | Name | Role |
