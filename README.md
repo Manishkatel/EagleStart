@@ -50,3 +50,52 @@ All of these use the password `Eagle2026!`. Pick the matching role on the sign-i
 The admin account can also use the Django admin at http://127.0.0.1:8000/django-admin/.
 Reload the sample data any time with `python manage.py seed --reset` (in `backend/`).
 Password-reset and support emails are printed in the backend terminal instead of being sent.
+
+## What each role can do
+
+**Student:** dashboard with progress, next tasks and latest mentor reply; task tracker with
+search, All / To do / Done filters and sort by due date or name; task details with status and
+checklist; new / edit / delete task; Ask a Mentor inbox, new question, reply in a thread;
+Resource Center with topic filters, search, saved guides; profile, change password, help.
+
+**Mentor:** dashboard (students, questions, on-track counts); student list with On track /
+Check in filters and search; student detail with tasks still to do; message a student;
+questions list with Pending / Answered filters; reply to a question.
+
+**Admin:** overview (students, mentors, overall progress); manage tasks (create, edit, delete;
+new tasks are copied to every student); manage resources (publish a guide); assign mentors to
+students without one; people list with search, Students / Mentors filters; send a password
+reset, deactivate or reactivate an account.
+
+## Data model (`backend/core/models.py`)
+
+- `University`
+- `User`: email login, `role` (student / mentor / admin), `university`, `mentor` (for students), saved guides
+- `TaskTemplate` + `TemplateChecklistItem`: tasks an admin assigns to all students
+- `StudentTask` + `ChecklistItem`: each student's own copy, with status and ticked items
+- `Question` + `QuestionMessage`: a student's question to their mentor and the replies
+- `DirectMessage`: mentor to student message
+- `Resource`: campus guide (topic, sections or free text)
+- `SupportRequest`: "Contact support" messages
+
+## API
+
+Token auth: `POST /api/auth/login` returns a token; send it as `Authorization: Token <key>`.
+
+| Area | Endpoints |
+| --- | --- |
+| Auth | `auth/login`, `auth/signup`, `auth/password-reset`, `auth/logout`, `auth/change-password`, `me`, `help` |
+| Student | `student/dashboard`, `tasks`, `tasks/<id>` |
+| Questions | `questions`, `questions/<id>`, `questions/<id>/reply` |
+| Resources | `resources`, `resources/<id>`, `resources/<id>/save` |
+| Mentor | `mentor/dashboard`, `mentor/students`, `mentor/students/<id>`, `mentor/students/<id>/message` |
+| Admin | `admin/overview`, `admin/people`, `admin/people/<id>`, `.../reset-password`, `.../deactivate`, `admin/unassigned`, `admin/mentors`, `admin/assign`, `admin/tasks`, `admin/tasks/<id>` |
+
+## Checks
+
+```powershell
+cd backend; python manage.py test core
+```
+
+With the backend running, `python frontend/tools/smoke.py` opens every screen for all three
+roles and saves a screenshot of each to `frontend/smoke_out/`.
