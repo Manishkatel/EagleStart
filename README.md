@@ -6,6 +6,15 @@ A pre-arrival companion app for new university students, built from the Figma fi
 - `frontend/` is the Kivy app (Python). It shows the Figma screens and calls the API.
 - `backend/` is Django + Django REST Framework, with a SQLite database.
 
+## Team
+
+| Name | Role |
+| --- | --- |
+| Manish Katel | Project Manager, Backend and Testing |
+| Chakiya McKenzie | Frontend and Testing |
+| Maaz Qayyum | Database Management and Frontend |
+| Muhammad Sarim Naveed | Frontend Designer |
+
 ## Run it
 
 You need Python 3.11+.
